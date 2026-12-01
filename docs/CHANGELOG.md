@@ -4,6 +4,15 @@ De més recent a més antic. **Cada sprint afegeix una entrada a dalt d'aquest f
 
 ---
 
+## v62 · Sant Roc: taller nou "Dimarts Enredats"
+
+- Espai intergeneracional de jocs de taula al Centre Cívic Sant Roc · **cada dimarts 12:00–13:00**, des del **15/12/2026**
+  (el 8/12 és festiu) · gratuït · Visible. Places i lloc copiats del taller de mòbil de Sant Roc.
+- `assets/taller-dimarts-enredats.jpg/.webp` (1200×800, IA) i `assets/cartells/ccstroc-dimarts-enredats.jpg` (cartell propi).
+- **Executar `sql/33-santroc-dimarts-enredats.sql`**. Provat contra Postgres 16.
+
+---
+
 ## v61 · Seguiment: a quins altres tallers va cada persona
 
 - Sota el nom, una etiqueta per cada **altre taller actiu** on està inscrita (mateix nom i telèfon, sense accents ni
