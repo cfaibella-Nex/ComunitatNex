@@ -15,6 +15,7 @@ De més recent a més antic. **Cada sprint afegeix una entrada a dalt d'aquest f
 - `api/events.js` (edició de la propera sessió; `edicions` i `assistents_sessio` ja no surten a la web pública),
   `api/admin/orders.js` (accio `edicio`), `js/admin.js?v=85`, `admin.html`.
 - **Executar `sql/34-edicions.sql`**. Provat dues vegades contra Postgres 16.
+- **Agenda**: primer les activitats amb data (per mesos) i al final el bloc "Cada setmana" (abans anava a dalt). `agenda.js?v=67`.
 
 ---
 

@@ -292,7 +292,7 @@ function calendariHTML(events, v) {
 function llistatHTML(visibles) {
   if (!visibles.length) return `<div class="alert alert-info">${T('agenda.sense_res')}</div>`;
   const lang = window.NX.getLang();
-  /* Les setmanals van a part, a dalt: no tenen "mes" */
+  /* Primer el que té data (per mesos); les setmanals van a part, al final: no tenen "mes" */
   const setmanals = visibles.filter(window.NX.esSetmanal);
   const groups = {};
   visibles.filter(e => !window.NX.esSetmanal(e)).forEach(ev => {
@@ -306,11 +306,11 @@ function llistatHTML(visibles) {
       <h3 class="agenda-month-title">${esc(majuscula(T('ev.cada_setmana')))}</h3>
       <div class="events-list-horizontal">${setmanals.map(eventRowHTML).join('')}</div>
     </div>` : '';
-  return blocSetmanal + Object.keys(groups).sort().map(k => `
+  return Object.keys(groups).sort().map(k => `
     <div class="agenda-month">
       <h3 class="agenda-month-title">${esc(majuscula(groups[k].label))}</h3>
       <div class="events-list-horizontal">${groups[k].items.map(eventRowHTML).join('')}</div>
-    </div>`).join('');
+    </div>`).join('') + blocSetmanal;
 }
 
 async function renderAgenda() {
