@@ -4,6 +4,15 @@ De més recent a més antic. **Cada sprint afegeix una entrada a dalt d'aquest f
 
 ---
 
+## v67 · Peu: crèdit NexMetis amb logo · telèfon nou
+
+- Crèdit del peu: logo quadrat de **NexMetis** davant (gira i brilla en passar-hi per sobre; quiet si l'usuari té
+  "reduir moviment"), frase en cursiva i **contrast corregit** (abans fallava l'AA a totes les pàgines). `assets/logos/nexmetis-nm.png/.webp`.
+- **Telèfon i WhatsApp: 650 608 019** (abans 660 435 871) a capçalera, peu, WhatsApp i Accessibilitat.
+- `main.js?v=70` i `styles.css?v=69` a totes les pàgines. Provat a 1280 i 375 px, axe 0. Sense SQL.
+
+---
+
 ## v66 · Agenda: "Ja celebrades" amb xifres · Passatemps: disseny nou
 
 - **Agenda → "Ja celebrades"** (sota les activitats): xifres globals (tallers fets i en marxa · activitats celebrades ·

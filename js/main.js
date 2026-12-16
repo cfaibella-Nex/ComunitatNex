@@ -491,9 +491,9 @@ const i18n = {
 };
 
 const MAIN_SITE = 'https://nexsocial.org';
-const PHONE = '660 435 871';       
-const PHONE_TEL = '660435871';
-const WHATSAPP = '34660435871';    
+const PHONE = '650 608 019';       
+const PHONE_TEL = '650608019';
+const WHATSAPP = '34650608019';    
 
 /* ── Getter idioma ────────────────────────────────────────── */
 function getLang() {
@@ -591,7 +591,10 @@ function buildFooter() {
   <div class="footer-copy">
     ${T('footer.copy')}
     <span class="footer-ia">${T('footer.ia')}</span>
-    <span class="nx-credit">${T('footer.nx')}</span>
+    <span class="nx-credit">
+      <a class="nx-credit__nm" href="https://nexmetis.nexsocial.org/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/assets/logos/nexmetis-nm.png" alt="" width="32" height="32" loading="lazy"></a>
+      <em class="nx-credit__txt">${T('footer.nx')}</em>
+    </span>
   </div>
 </footer>`;
 }

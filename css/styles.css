@@ -2006,10 +2006,20 @@ html.lletra-2 { --fs-xs: 20px; --fs-sm: 23px; --fs-base: 26px; --fs-md: 28px; --
 }
 
 /* ── Crèdit Nexmetis Tech · NexSocial (model comú) ── */
-.nx-credit { font-size: 12px; line-height: 1.5; opacity: .75; }
+.nx-credit { display: flex; align-items: center; gap: 10px; font-size: 14px; line-height: 1.5; color: var(--text); }
+.nx-credit__txt { font-style: italic; min-width: 0; }
 .nx-credit a { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; }
-.nx-credit a:hover, .nx-credit a:focus-visible { opacity: 1; }
+.nx-credit a:hover, .nx-credit a:focus-visible { color: var(--forest); }
 .nx-credit__part { white-space: nowrap; }
-@media (max-width: 640px) { .nx-credit__sep { display: none; } .nx-credit__part { display: block; } }
-.footer-copy .nx-credit { display: block; margin-top: 6px; }
-.footer .footer-copy .nx-credit a { display: inline; padding: 0; color: inherit; }
+/* Logo NexMetis: quadrat petit davant; es mou i brilla en passar-hi per sobre */
+.footer .footer-copy .nx-credit a.nx-credit__nm { display: block; flex: none; border: 0; padding: 0; line-height: 0; }
+.nx-credit__nm img {
+  width: 32px; height: 32px; border-radius: 9px; display: block;
+  box-shadow: 0 2px 6px rgba(10,40,90,0.25);
+  transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s ease;
+}
+.nx-credit:hover .nx-credit__nm img { transform: rotate(-10deg) scale(1.15); box-shadow: 0 0 0 2px rgba(255,255,255,.8), 0 0 16px rgba(30,120,255,.65); }
+@media (prefers-reduced-motion: reduce) { .nx-credit__nm img { transition: box-shadow .2s ease; } .nx-credit:hover .nx-credit__nm img { transform: none; } }
+@media (max-width: 640px) { .nx-credit__sep { display: none; } .nx-credit__part { display: block; white-space: normal; } .nx-credit { align-items: flex-start; } }
+.footer-copy .nx-credit { margin-top: 8px; }
+.footer .footer-copy .nx-credit .nx-credit__txt a { display: inline; padding: 0; color: inherit; }
