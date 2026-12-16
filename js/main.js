@@ -491,9 +491,9 @@ const i18n = {
 };
 
 const MAIN_SITE = 'https://nexsocial.org';
-const PHONE = '650 608 019';       
-const PHONE_TEL = '650608019';
-const WHATSAPP = '34650608019';    
+const PHONE = '660 435 871';       
+const PHONE_TEL = '660435871';
+const WHATSAPP = '34660435871';    
 
 /* ── Getter idioma ────────────────────────────────────────── */
 function getLang() {
