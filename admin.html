@@ -428,6 +428,16 @@
     .cerca-cap-dreta { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
     .dlg { border: none; border-radius: var(--radius-lg); padding: 0; width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 32px); box-shadow: 0 20px 60px rgba(15,45,30,0.3); }
     .dlg::backdrop { background: rgba(15,45,30,0.45); }
+    /* Edicions (sql/34) */
+    .dlg.dlg-ample { width: min(880px, calc(100vw - 16px)); }
+    .ed-fila legend { padding: 0 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .ed-camps { display: grid; grid-template-columns: 1fr 1fr 120px; gap: var(--sp-1); }
+    .ed-imatges { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-1); }
+    .ed-imatges .form-group { margin: 0; }
+    .ed-tag { font-size: 14px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #EEF2EF; color: var(--text); }
+    .ed-propera { background: var(--forest); color: #fff; }
+    .ed-feta { background: var(--cream-green); color: var(--ink); }
+    @media (max-width: 620px) { .ed-camps, .ed-imatges { grid-template-columns: 1fr; } }
     .dlg-form { display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-3); }
     .dlg-form h2 { margin: 0; }
     .dlg-form p { margin: 0; }
@@ -476,6 +486,6 @@
   <script src="/js/main.js?v=67"></script>
   <script src="/js/carret.js?v=65"></script>
   <script src="/js/xlsx-mini.js?v=64"></script>
-  <script src="/js/admin.js?v=84"></script>
+  <script src="/js/admin.js?v=85"></script>
 </body>
 </html>

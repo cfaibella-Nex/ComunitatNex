@@ -664,7 +664,8 @@ function targetaEvent(ev, ocup) {
         ${potFer('reserves') ? `
         <button class="btn btn-ghost" onclick="obrirSeguiment('${esc(ev.id)}')">Seguiment${ocupades ? ` (${ocupades})` : ''}</button>
         ${esActivitatDePagament(ev) ? `<button class="btn btn-ghost" onclick="viewReserves('${esc(ev.id)}')">Cobraments</button>` : ''}
-        <button class="btn btn-ghost" onclick="obrirLlista('${esc(ev.id)}')">Passar llista</button>` : ''}
+        <button class="btn btn-ghost" onclick="obrirLlista('${esc(ev.id)}')">Passar llista</button>
+        ${esOberta(ev) ? `<button class="btn btn-ghost" onclick="obrirEdicions('${esc(ev.id)}')">Edicions${Object.keys(ev.edicions || {}).length ? ` (${Object.keys(ev.edicions).length})` : ''}</button>` : ''}` : ''}
         ${(ev.estat === 'arxivat' || passat) && potFer('reserves') && ambDades(ev.id)
           ? `<button class="btn btn-ghost ev-arxivar" onclick="esborrarActivitat('${esc(ev.id)}')" title="Política de privacitat: les dades s'eliminen quan l'activitat s'acaba">Esborrar dades de les inscripcions (${ambDades(ev.id)})</button>` : ''}
         ${ev.estat !== 'arxivat' && potFer('esborrar')
@@ -3355,7 +3356,115 @@ ${espera.length ? `
 
 /* Comptador d'assistents (sql/31): només activitats de tipus "Activitat" (tipo 'mensual'),
    per a la gent que ve sense inscriure's. Un número per dia + nota opcional. */
-const esActivitat = ev => ev?.tipo === 'mensual';
+const esActivitat = ev => ev?.tipo === 'mensual' || ev?.tipo === 'esdeveniment';
+/* Activitats obertes amb edicions (sql/34): tipus Activitat i Esdeveniment (els tallers no) */
+const esOberta = esActivitat;
+
+/* ── EDICIONS I HISTÒRIC (sql/34) ─────────────────────────
+   Cada dia pot tenir la seva edició (nom, hora, cartell i foto). La web
+   mostra la de la propera sessió; les passades queden com a històric amb
+   els assistents del comptador, i l'Excel serveix per justificar. */
+function sessionsEdicio(ev) {
+  const dies = new Set([...sessionsFetes(ev), ...Object.keys(ev.edicions || {}), ...Object.keys(ev.assistents_sessio || {})]);
+  const hui = avui();
+  if (esDates(ev)) diesDates(ev).forEach(d => dies.add(d));
+  else if (esPuntual(ev)) { if (ev.data) dies.add(String(ev.data).slice(0, 10)); }
+  else if (ev.data) {
+    let [y, m] = hui.slice(0, 7).split('-').map(Number);
+    for (let i = 0; i < 3; i++) {
+      sessionsDe(ev, `${y}-${pad2(m)}`).filter(d => d >= hui).forEach(d => dies.add(d));
+      if (++m > 12) { m = 1; y++; }
+    }
+  }
+  return [...dies].filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
+}
+const urlAbs = u => !u ? '' : /^https?:/i.test(u) ? u : `https://comunitat.nexsocial.org${u.startsWith('/') ? '' : '/'}${u}`;
+const titolEdicio = (ev, d) => {
+  const nom = ev.edicions?.[d]?.nom?.ca;
+  return `${ev.titol?.ca || ev.id}${nom ? ' · ' + nom : ''}`;
+};
+
+window.obrirEdicions = function(id) {
+  const ev = state.events.find(e => e.id === id);
+  if (!ev) return;
+  const hui = avui();
+  const dies = sessionsEdicio(ev);
+  const propera = dies.find(d => d >= hui);
+  const fetes = dies.filter(d => d <= hui);
+  const total = fetes.reduce((t, d) => t + (ev.assistents_sessio?.[d]?.n || 0), 0);
+  const fila = d => {
+    const ed = ev.edicions?.[d] || {};
+    const a = ev.assistents_sessio?.[d];
+    const k = d.replace(/-/g, '');
+    const estat = d === propera ? '<span class="ed-tag ed-propera">Propera · surt a la web</span>'
+      : d > hui ? '<span class="ed-tag">Futura</span>' : '<span class="ed-tag ed-feta">Feta</span>';
+    return `
+    <fieldset class="ed-fila" id="ed-${k}">
+      <legend><strong>${esc(capSessio(d))}/${d.slice(2, 4)}</strong> ${estat}
+        ${d <= hui ? `<span class="muted">· ${a?.n != null ? `<strong>${a.n}</strong> assistents${a.nota ? ' · ' + esc(a.nota) : ''}` : 'sense assistents desats (Passar llista)'}</span>` : ''}</legend>
+      <div class="ed-camps">
+        <label class="ins-camp"><span>Nom de l'edició (CA)</span><input class="form-input" id="ed-ca-${k}" maxlength="80" value="${esc(ed.nom?.ca || '')}" placeholder="Ex. Especial Nadal"></label>
+        <label class="ins-camp"><span>(ES)</span><input class="form-input" id="ed-es-${k}" maxlength="80" value="${esc(ed.nom?.es || '')}" placeholder="Ex. Especial Navidad"></label>
+        <label class="ins-camp ed-hora"><span>Hora</span><input class="form-input" type="time" id="ed-hora-${k}" value="${esc(ed.hora || '')}" title="Buit = l'hora de sempre (${esc(ev.hora || '')})"></label>
+      </div>
+      <div class="ed-imatges">
+        ${campImatge(`ed${k}c`, 'Cartell', ed.cartell, 'Es veu en ampliar i en reservar.')}
+        ${campImatge(`ed${k}i`, 'Foto de la targeta (opcional)', ed.imatge, 'Buit = es retalla el cartell.')}
+      </div>
+      <div class="dlg-botons"><span class="muted" id="ed-estat-${k}"></span>
+        <button type="button" class="btn btn-primary btn-mini" onclick="desaEdicio('${esc(ev.id)}','${d}')">Desar ${esc(capSessio(d))}</button></div>
+    </fieldset>`;
+  };
+  const d = obrirDialeg(`
+  <div class="dlg-form">
+    <h2>Edicions · ${esc(ev.titol?.ca || ev.id)}</h2>
+    <p class="muted">Cada dia pot tenir nom, hora, cartell i foto propis. La web mostra la <strong>propera</strong>; les fetes queden com a històric.
+      ${fetes.length ? `<br><strong>${fetes.length}</strong> edicions fetes · <strong>${total}</strong> assistents en total.` : ''}</p>
+    ${dies.length ? dies.slice().reverse().map(fila).join('') : '<div class="alert alert-info">Aquesta activitat encara no té cap dia.</div>'}
+    <div class="dlg-botons">
+      ${fetes.length ? `<button type="button" class="btn btn-secondary" onclick="excelHistoric('${esc(ev.id)}')">Excel de l'històric</button>` : ''}
+      <button type="button" class="btn btn-ghost" data-tancar>Tancar</button>
+    </div>
+  </div>`);
+  d.classList.add('dlg-ample');
+};
+
+window.desaEdicio = async function(id, d) {
+  const ev = state.events.find(e => e.id === id);
+  if (!ev) return;
+  const k = d.replace(/-/g, '');
+  const v = sel => (qs(sel)?.value || '').trim();
+  const edicio = { nom: { ca: v(`#ed-ca-${k}`), es: v(`#ed-es-${k}`) }, hora: v(`#ed-hora-${k}`),
+                   cartell: v(`#camp-ed${k}c`), imatge: v(`#camp-ed${k}i`) };
+  const estat = qs(`#ed-estat-${k}`);
+  estat.textContent = 'Desant…';
+  try {
+    const out = await apiSend('/api/admin/orders', 'PATCH', { accio: 'edicio', event_id: id, data: d, edicio });
+    ev.edicions = out.edicions;
+    estat.textContent = ev.edicions?.[d] ? '✓ Desat' : '✓ Edició treta';
+    renderEvents();
+  } catch (err) {
+    estat.textContent = '';
+    alert('No s\'ha pogut desar: ' + errText(err));
+  }
+};
+
+/* Excel per justificar: una fila per edició feta (data, títol, assistents, cartell) + total */
+window.excelHistoric = function(id) {
+  const ev = state.events.find(e => e.id === id);
+  if (!ev) return;
+  const hui = avui();
+  const fetes = sessionsEdicio(ev).filter(d => d <= hui);
+  const files = fetes.map(d => {
+    const n = ev.assistents_sessio?.[d]?.n;
+    return [d.split('-').reverse().join('/'), titolEdicio(ev, d), n ?? null, urlAbs(ev.edicions?.[d]?.cartell || ev.cartell)];
+  });
+  const total = fetes.reduce((t, d) => t + (ev.assistents_sessio?.[d]?.n || 0), 0);
+  window.NXXLSX.descarregar(`historic-${ev.id}.xlsx`, [{
+    nom: 'Històric', capcaleres: 1, amplades: [12, 52, 12, 70],
+    files: [['Data', 'Títol', 'Assistents', 'Cartell'], ...files, ['Total', `${fetes.length} edicions`, total, '']]
+  }]);
+};
 function comptadorHTML(ev, data) {
   if (!esActivitat(ev) || !data) return '';
   const reg = ev.assistents_sessio?.[data] || {};

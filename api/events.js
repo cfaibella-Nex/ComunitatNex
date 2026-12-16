@@ -29,6 +29,42 @@ function datesConcretes(ev) {
   };
 }
 
+/* Propera sessió (mateixa regla que NX.properaSessio a la web) */
+function properaSessio(ev, dc) {
+  if (dc.data) return String(dc.data).slice(0, 10);
+  if (ev.recurrencia !== 'setmanal' || !ev.data) return ev.data ? String(ev.data).slice(0, 10) : '';
+  const tretes = new Set(Array.isArray(ev.sessions_tretes) ? ev.sessions_tretes : []);
+  const inici = String(ev.data).slice(0, 10), hui = avuiISO();
+  const d = new Date((inici > hui ? inici : hui) + 'T12:00:00Z');
+  const dow = new Date(inici + 'T12:00:00Z').getUTCDay();
+  for (let i = 0; i < 70; i++) {
+    const iso = d.toISOString().slice(0, 10);
+    if (d.getUTCDay() === dow && !tretes.has(iso)) return iso;
+    d.setUTCDate(d.getUTCDate() + 1);
+  }
+  return inici;
+}
+
+/* Edicions (sql/34): si la propera sessió té edició pròpia, la web en mostra
+   el nom ("Una cadira més · Especial Nadal"), l'hora, el cartell i la foto.
+   L'històric (edicions passades i assistents) és només del panell. */
+function ambEdicio(ev, dc) {
+  const { edicions, assistents_sessio, ...net } = ev;
+  const data = properaSessio(ev, dc);
+  const ed = edicions && data ? edicions[data] : null;
+  if (!ed) return net;
+  const titol = ed.nom && typeof ev.titol === 'object'
+    ? Object.fromEntries(Object.entries(ev.titol).map(([k, v]) => [k, `${v} · ${ed.nom[k] || ed.nom.ca || ''}`.replace(/ · $/, '')]))
+    : ev.titol;
+  return {
+    ...net, titol,
+    ...(ed.hora ? { hora: ed.hora } : {}),
+    ...(ed.cartell ? { cartell: ed.cartell } : {}),
+    ...(ed.imatge || ed.cartell ? { imatge: ed.imatge || ed.cartell } : {}),
+    edicio: { data, nom: ed.nom || null }
+  };
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'GET') return methodNotAllowed(res, ['GET']);
 
@@ -62,16 +98,19 @@ export default async function handler(req, res) {
       ? llista.map(({ preu_intern_cents, ...x }) => x) : llista;
 
     /* La matrícula (sql/32) és interna: no surt a la web */
-    const enriched = (events || []).map(({ matricula_cents, ...ev }) => ({
-      ...ev,
-      ...datesConcretes(ev),
+    const enriched = (events || []).map(({ matricula_cents, ...ev }) => {
+      const dc = datesConcretes(ev);
+      return {
+      ...ambEdicio(ev, dc),
+      ...dc,
       tarifes: senseIntern(ev.tarifes),
       extres: senseIntern(ev.extres),
       reservades: ocupMap.get(ev.id) || 0,
       reservades_tarifa: ocupTarifa.get(ev.id) || {},
       /* Com es cobra de debò ara mateix (depèn de si Stripe està connectat) */
       cobrament: cobramentEvent(ev)
-    }));
+      };
+    });
 
     /* Memòria cau a la CDN de Vercel: 20 s fresc + 60 s mentre es renova.
        Les places que es veuen poden anar fins a 20 s endarrerides, però la

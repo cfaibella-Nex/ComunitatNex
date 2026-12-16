@@ -12,6 +12,7 @@
 //   PATCH { accio: 'editar', id, camps: { nom, telefon, email, observacions, origen, contacte } }
 //   PATCH { accio: 'sessio', event_id, data, operacio: 'afegir' | 'treure' }
 //   PATCH { accio: 'comptador', event_id, data, n, nota }   → assistents d'una sessió (només tipus Activitat; n null = esborrar) (sql/31)
+//   PATCH { accio: 'edicio', event_id, data, edicio: { nom: {ca, es}, hora, cartell, imatge } | null }   → edició d'un dia (Activitat/Esdeveniment) (sql/34)
 //   PATCH { accio: 'informada', id, canal: 'telefon' | 'presencial' }   → prova art. 13/14 RGPD
 //   PATCH { accio: 'pagament_mes', id, mes: 'AAAA-MM', import_cents, metode, nota }  (metode 'no_correspon' = aquell mes no es cobra, 0 €)
 //   PATCH { accio: 'anular_pagament_mes', id, mes, motiu }
@@ -100,7 +101,7 @@ export default async function handler(req, res) {
 
     const body = await readBody(req);
     const { id, accio } = body || {};
-    const senseId = ['afegir_persona', 'sessio', 'esborrar_activitat', 'comptador'];
+    const senseId = ['afegir_persona', 'sessio', 'esborrar_activitat', 'comptador', 'edicio'];
     if (!id && !senseId.includes(accio)) return json(res, 400, { error: 'Falta id' });
 
     const rpc = async (nom, params) => {
@@ -371,7 +372,37 @@ export default async function handler(req, res) {
         const out = await rpc('admin_comptador', { p_event_id: String(body.event_id || ''), p_data: data, p_n: n,
           p_nota: body.nota ? String(body.nota).slice(0, 200) : null, p_actor: actor });
         if (!out?.ok) return json(res, out?.error === 'not_found' ? 404 : 400, { error:
-          out?.error === 'no_es_activitat' ? 'El comptador només és per a activitats (no tallers)' : 'Activitat no trobada' });
+          out?.error === 'no_es_activitat' ? 'El comptador només és per a activitats i esdeveniments (no tallers)' : 'Activitat no trobada' });
+        return json(res, 200, out);
+      }
+
+      case 'edicio': {
+        const data = String(body.data || '');
+        if (!DATA_RE.test(data)) return json(res, 400, { error: 'Data no vàlida' });
+        const e = body.edicio || {};
+        const txt = v => (v == null ? '' : String(v).trim().slice(0, 80)) || null;
+        const propia = v => {
+          const c = v == null ? '' : String(v).trim().slice(0, 400);
+          if (!c) return null;
+          if (!(c.startsWith('/assets/') || /^https:\/\/[a-z0-9-]+\.supabase\.co\/storage\//i.test(c))) throw Object.assign(new Error('imatge'), { codi: 'imatge' });
+          return c;
+        };
+        let ed;
+        try {
+          const nom = { ca: txt(e.nom?.ca), es: txt(e.nom?.es) };
+          const hora = txt(e.hora);
+          if (hora && !/^\d{2}:\d{2}$/.test(hora)) return json(res, 400, { error: 'Hora no vàlida (HH:MM)' });
+          ed = { nom: nom.ca || nom.es ? { ca: nom.ca || nom.es, es: nom.es || nom.ca } : null,
+                 hora, cartell: propia(e.cartell), imatge: propia(e.imatge) };
+        } catch (err) {
+          if (err.codi === 'imatge') return json(res, 400, { error: 'El cartell i la foto han de ser imatges pujades des del panell' });
+          throw err;
+        }
+        const buida = Object.values(ed).every(v => v == null);
+        const out = await rpc('admin_edicio', { p_event_id: String(body.event_id || ''), p_data: data,
+          p_edicio: buida ? null : ed, p_actor: actor });
+        if (!out?.ok) return json(res, out?.error === 'not_found' ? 404 : 400, { error:
+          out?.error === 'no_admet_edicions' ? 'Les edicions són per a activitats i esdeveniments (no tallers)' : 'Activitat no trobada' });
         return json(res, 200, out);
       }
 

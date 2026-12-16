@@ -4,6 +4,20 @@ De més recent a més antic. **Cada sprint afegeix una entrada a dalt d'aquest f
 
 ---
 
+## v65 · Edicions per sessió + històric (Activitats i Esdeveniments) · Una cadira més Especial Nadal
+
+- **Activitats → "Edicions"** (només tipus Activitat i Esdeveniment; els tallers no): cada dia pot tenir **nom**
+  ("Especial Nadal"), **hora** pròpia, **cartell** i **foto de targeta**. La web mostra la de la **propera sessió**
+  (títol "Una cadira més · … · Especial Nadal", hora, foto i cartell); les passades queden com a **històric**.
+- **Excel de l'històric** (per justificar subvencions): Data · Títol · Assistents · Cartell (enllaç) + total.
+  Assistents = comptador de Passar llista, que ara també val per a Esdeveniments.
+- Una cadira més: 19/11 amb el seu cartell (13 assistents) · **17/12 Especial Nadal**, 17:00, cartell i foto nous.
+- `api/events.js` (edició de la propera sessió; `edicions` i `assistents_sessio` ja no surten a la web pública),
+  `api/admin/orders.js` (accio `edicio`), `js/admin.js?v=85`, `admin.html`.
+- **Executar `sql/34-edicions.sql`**. Provat dues vegades contra Postgres 16.
+
+---
+
 ## v64 · Correu a l'equip per cada reserva (Formspree)
 
 - Cada reserva de la web, a més de desar-se com sempre, envia un correu pel formulari Formspree propi **"Comunitat · Reserves"** (`mzegvklg`, a infonex@nexsocial.org; separat del de contacte de la web):
