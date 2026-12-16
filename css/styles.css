@@ -2006,7 +2006,7 @@ html.lletra-2 { --fs-xs: 20px; --fs-sm: 23px; --fs-base: 26px; --fs-md: 28px; --
 }
 
 /* ── Crèdit Nexmetis Tech · NexSocial (model comú, discret) ── */
-.nx-credit { display: flex; align-items: center; gap: 6px; font-size: 11px; line-height: 1.5; color: var(--text); letter-spacing: .01em; opacity: .7; transition: opacity .2s ease; }
+.nx-credit { display: flex; align-items: center; gap: 6px; font-size: 11px; line-height: 1.5; color: var(--text); letter-spacing: .01em; opacity: .8; transition: opacity .2s ease; }
 .nx-credit:hover, .nx-credit:focus-within { opacity: 1; }
 .nx-credit__txt { font-style: normal; min-width: 0; }
 .nx-credit a { color: inherit; text-decoration: none; border-bottom: 0; }
