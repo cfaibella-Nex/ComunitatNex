@@ -14,6 +14,9 @@
 const { T, L, esc, formatDate, qs, qsa } = window.NX;
 const NXC = window.NXC;
 
+/* Correu d'avís a l'equip per cada reserva (mateix Formspree que nexsocial.org) */
+const FORMSPREE_EQUIP = 'https://formspree.io/f/xlgpljjd';
+
 function validaTelefon(t) {
   const clean = String(t || '').replace(/[\s\-\(\)]/g, '');
   return /^(\+?\d{9,15})$/.test(clean);
@@ -204,6 +207,8 @@ async function renderCheckout() {
       const out = await r.json().catch(() => ({}));
 
       if (r.ok) {
+        avisEquip(out.redirect ? 'Pendent de pagament online (Stripe)'
+          : out.status === 'waitlist' ? "Llista d'espera" : 'Confirmada', out.reserva_id);
         if (out.redirect) {                 // Stripe: el carret es buida en tornar
           location.href = out.redirect;
           return;
@@ -239,6 +244,29 @@ async function renderCheckout() {
       console.error(err);
       obrirWhatsApp();
       return;
+    }
+
+    /* Avís per correu a l'equip (Formspree de NexSocial). La reserva ja és
+       desada a la base de dades: si el correu falla, no passa res.
+       keepalive + FormData: arriba encara que la pàgina canviï tot seguit. */
+    function avisEquip(estat, ref) {
+      try {
+        const f = new FormData();
+        f.append('_subject', `Nova reserva · ${L(ev.titol)}`);
+        f.append('Activitat', L(ev.titol));
+        f.append('Lloc', L(ev.entitat) || '');
+        f.append('Quan', `${dataTxt}${ambHora ? ' · ' + horaTxt : ''}`);
+        f.append('Estat', estat);
+        f.append('Detall', linies.map(l => `${l.qty} × ${l.nom} — ${l.importTxt}`).join(' | '));
+        f.append('Nom', nom);
+        f.append('Telèfon', tel);
+        if (email) f.append('email', email);
+        if (notes) f.append('Notes', notes);
+        f.append('Ref', ref || '');
+        f.append('Idioma', window.NX.getLang());
+        fetch(FORMSPREE_EQUIP, { method: 'POST', body: f, headers: { Accept: 'application/json' }, keepalive: true })
+          .catch(() => {});
+      } catch (e) { /* mai bloqueja la reserva */ }
     }
 
     function obrirWhatsApp() {
