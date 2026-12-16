@@ -6,11 +6,11 @@ De més recent a més antic. **Cada sprint afegeix una entrada a dalt d'aquest f
 
 ## v64 · Correu a l'equip per cada reserva (Formspree)
 
-- Cada reserva de la web, a més de desar-se com sempre, envia un correu pel **Formspree de NexSocial** (`xlgpljjd`):
+- Cada reserva de la web, a més de desar-se com sempre, envia un correu pel formulari Formspree propi **"Comunitat · Reserves"** (`mzegvklg`, a infonex@nexsocial.org; separat del de contacte de la web):
   assumpte "Nova reserva · <activitat>", amb activitat, lloc, quan, estat (Confirmada / Llista d'espera /
   Pendent de pagament online), detall, nom, telèfon, correu (si n'hi ha), notes i ref.
 - S'envia des del navegador just després que el servidor confirma la reserva (`keepalive`): si el correu falla, la reserva no es perd.
-- `js/checkout.js` (`checkout.js?v=66`). Sense SQL.
+- `js/checkout.js` (`checkout.js?v=67`). Sense SQL.
 
 ---
 

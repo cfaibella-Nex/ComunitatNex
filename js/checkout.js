@@ -14,8 +14,8 @@
 const { T, L, esc, formatDate, qs, qsa } = window.NX;
 const NXC = window.NXC;
 
-/* Correu d'avís a l'equip per cada reserva (mateix Formspree que nexsocial.org) */
-const FORMSPREE_EQUIP = 'https://formspree.io/f/xlgpljjd';
+/* Correu d'avís a l'equip per cada reserva (formulari Formspree "Comunitat · Reserves" → infonex@nexsocial.org) */
+const FORMSPREE_EQUIP = 'https://formspree.io/f/mzegvklg';
 
 function validaTelefon(t) {
   const clean = String(t || '').replace(/[\s\-\(\)]/g, '');
