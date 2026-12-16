@@ -414,6 +414,30 @@ p { margin: 0 0 var(--sp-3); max-width: 65ch; }
   .collab-grid { gap: var(--sp-4); }
   .collab-logo img { max-height: 76px; }
 }
+/* ── Xarxa: activitats d'entitats col·laboradores (1 CTA per entitat) ── */
+.xarxa-section { text-align: center; }
+.xarxa-titol { font-size: var(--fs-xl); margin-bottom: var(--sp-1); }
+.xarxa-sub { color: var(--text-muted); margin: 0 auto var(--sp-4); max-width: 560px; }
+.xarxa-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: var(--sp-3);
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: left;
+}
+.xarxa-card .cblock-img { aspect-ratio: 2/1; }
+.xarxa-card .cblock-img img { object-position: top center; }
+.xarxa-card .cblock-title { font-size: clamp(26px, 2.4vw, 32px); }
+.xarxa-etiq {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--forest);
+}
+.xarxa-card:focus-visible { outline: 3px solid var(--forest); outline-offset: 3px; }
+
 /* ── Blocs comercials portada (3 grans horitzontals) ─── */
 .commercial-blocks {
   padding-top: var(--sp-5);

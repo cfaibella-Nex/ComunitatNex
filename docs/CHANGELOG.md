@@ -4,6 +4,17 @@ De més recent a més antic. **Cada sprint afegeix una entrada a dalt d'aquest f
 
 ---
 
+## v63 · "Més activitats a la xarxa": entitats col·laboradores amb un sol CTA
+
+- Bloc nou a **Inici** (sota "Properes activitats"), **Agenda** i **Reserves**: una targeta per entitat amb la captura
+  de la seva web i un sol botó "Descobreix les activitats i apunta't ↗" que obre la seva web en una pestanya nova.
+  Les activitats i les inscripcions són a la web de cada entitat: aquí no hi ha inscripcions ni dades personals.
+- Entitats: **Flamenco & Events Barcelona** → `booking.flamencoeventsbarcelona.com` · **AVV Canyadó** → `avcanyado.org/activitats`.
+- **Per afegir-ne una**: una entrada a `XARXA` (`js/main.js`) i la captura a `assets/xarxa-<nom>.jpg/.webp` (1200×600).
+- CA/ES. Provat a 1280 i 375 px: sense desbordament, axe 0 incidències. `main.js?v=68`, `styles.css?v=67` (Inici, Agenda, Reserves). Sense SQL.
+
+---
+
 ## v62 · Sant Roc: taller nou "Dimarts Enredats"
 
 - Espai intergeneracional de jocs de taula al Centre Cívic Sant Roc · **cada dimarts 12:00–13:00**, des del **15/12/2026**

@@ -860,6 +860,64 @@ function bindLangSwitcher() {
   });
 }
 
+/* ── Xarxa d'entitats: activitats que organitzen altres ───────
+   Una targeta per entitat amb un sol CTA cap a la seva web (allà hi ha
+   les activitats i les inscripcions). Per afegir-ne una: una entrada aquí
+   i la captura a /assets/xarxa-<nom>.jpg + .webp (1200×600).            */
+const XARXA = [
+  {
+    nom: 'Flamenco & Events Barcelona',
+    url: 'https://booking.flamencoeventsbarcelona.com/',
+    img: '/assets/xarxa-flamenco-events',
+    desc: {
+      ca: 'Classes de ball flamenc (també a Badalona), tardeos i tablao.',
+      es: 'Clases de baile flamenco (también en Badalona), tardeos y tablao.'
+    }
+  },
+  {
+    nom: 'Associació Veïnal de Canyadó',
+    url: 'https://www.avcanyado.org/activitats',
+    img: '/assets/xarxa-avv-canyado',
+    desc: {
+      ca: 'Festes, tallers i activitats del barri de Canyadó des de 1978.',
+      es: 'Fiestas, talleres y actividades del barrio de Canyadó desde 1978.'
+    }
+  }
+];
+
+function renderXarxa() {
+  const llocs = qsa('[data-xarxa]');
+  if (!llocs.length || !XARXA.length) return;
+  const ca = getLang() === 'ca';
+  const tx = ca
+    ? { tit: 'Més activitats a la xarxa', sub: "Les organitzen entitats amb qui col·laborem. Descobreix què fan i apunta't directament a la seva web.",
+        etiq: 'Entitat col·laboradora', cta: "Descobreix les activitats i apunta't", nova: "(s'obre la seva web en una pestanya nova)" }
+    : { tit: 'Más actividades en la red', sub: 'Las organizan entidades con las que colaboramos. Descubre lo que hacen y apúntate directamente en su web.',
+        etiq: 'Entidad colaboradora', cta: 'Descubre las actividades y apúntate', nova: '(se abre su web en una pestaña nueva)' };
+  const targetes = XARXA.map(e => `
+      <a class="cblock xarxa-card" href="${esc(e.url)}" target="_blank" rel="noopener">
+        <div class="cblock-img">
+          <picture>
+            <source type="image/webp" srcset="${e.img}.webp">
+            <img src="${e.img}.jpg" alt="" width="1200" height="600" loading="lazy">
+          </picture>
+        </div>
+        <div class="cblock-body">
+          <span class="xarxa-etiq">${tx.etiq}</span>
+          <h3 class="cblock-title">${esc(e.nom)}</h3>
+          <p class="cblock-desc">${esc(L(e.desc))}</p>
+          <span class="cblock-cta">${tx.cta} <span aria-hidden="true">↗</span><span class="sr-only"> ${tx.nova}</span></span>
+        </div>
+      </a>`).join('');
+  llocs.forEach(el => {
+    el.innerHTML = `
+    <h2 class="xarxa-titol">${tx.tit}</h2>
+    <p class="xarxa-sub">${tx.sub}</p>
+    <div class="xarxa-grid">${targetes}
+    </div>`;
+  });
+}
+
 /* ── Boot ─────────────────────────────────────────────────── */
 function initShell() {
   document.documentElement.lang = getLang();
@@ -868,6 +926,7 @@ function initShell() {
   if (navP) navP.innerHTML = buildNav();
   if (footP) footP.innerHTML = buildFooter();
   bindLangSwitcher();
+  renderXarxa();
 
   // Skip link
   if (!qs('.skip-link')) {
