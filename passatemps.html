@@ -8,7 +8,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/css/styles.css?v=66">
+  <link rel="stylesheet" href="/css/styles.css?v=68">
   <meta property="og:title" content="Passatemps · Comunitat NexSocial">
   <meta property="og:description" content="Jocs i passatemps pensats per a persones grans: troba l'intrús, refranys, sopa de lletres, busca les diferències. Sense presses, per divertir-se i mantenir la ment desperta.">
   <meta property="og:image" content="https://comunitat.nexsocial.org/assets/og-comunitat.jpg">
@@ -28,298 +28,397 @@
   <div id="nav-placeholder"></div>
   <main id="main">
 
-    <!-- Capçalera de secció -->
-    <div class="pastimes-header">
-      <div class="pastimes-header-inner">
-        <h1 data-i18n="pas.h1">Passatemps</h1>
-        <p class="pastimes-header-sub" data-i18n="pas.h1sub">Jocs per passar una bona estona i mantenir la ment desperta. Sense presses ni puntuacions.</p>
+    <!-- Capçalera -->
+    <header class="pas-hero">
+      <div class="pas-hero-inner">
+        <div class="pas-hero-text">
+          <span class="pas-eyebrow" data-i18n="pas.eyebrow">Jocs per a la ment</span>
+          <h1 data-i18n="pas.h1">Passatemps</h1>
+          <p class="pas-hero-sub" data-i18n="pas.h1sub">Jocs per passar una bona estona i mantenir la ment desperta. Sense presses ni puntuacions.</p>
+          <ul class="pas-xifres" id="pas-xifres"></ul>
+          <ol class="pas-howto">
+            <li><span aria-hidden="true">1</span><p data-i18n="pas.how1">Toca les respostes amb el dit o el ratolí.</p></li>
+            <li><span aria-hidden="true">2</span><p data-i18n="pas.how2">Quan vulguis, obre «Veure la solució».</p></li>
+            <li><span aria-hidden="true">3</span><p data-i18n="pas.how3">També pots imprimir-ho i fer-ho amb bolígraf.</p></li>
+          </ol>
+        </div>
+        <div class="pas-hero-art" aria-hidden="true">
+          <svg class="pas-art" viewBox="0 0 480 400" xmlns="http://www.w3.org/2000/svg" role="presentation" focusable="false">
+            <defs>
+              <filter id="pas-ombra" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#0F2D1E" flood-opacity="0.14"/>
+              </filter>
+            </defs>
+            <circle cx="252" cy="206" r="176" fill="#FFFFFF" opacity="0.6"/>
+            <circle cx="252" cy="206" r="128" fill="#DFF0DB" opacity="0.7"/>
+            <!-- Fulles -->
+            <path d="M58 92c18-30 52-36 70-28-6 30-38 52-70 28z" fill="#6DBF85"/>
+            <path d="M58 92c22-8 44-16 70-28" stroke="#2D6B48" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M410 300c26-12 54-2 62 14-22 18-56 14-62-14z" fill="#3D8A62"/>
+            <path d="M410 300c22 4 42 9 62 14" stroke="#DFF0DB" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M396 66c8-20 30-28 44-22-4 20-26 34-44 22z" fill="#98BE95"/>
+            <!-- Fitxa: sopa de lletres -->
+            <g transform="rotate(-7 160 170)" filter="url(#pas-ombra)">
+              <rect x="58" y="70" width="214" height="214" rx="24" fill="#FFFFFF"/>
+              <rect x="58" y="70" width="214" height="40" rx="20" fill="#F9E7E1"/>
+              <rect x="58" y="94" width="214" height="16" fill="#F9E7E1"/>
+              <circle cx="82" cy="90" r="9" fill="#9A3F2A"/>
+              <rect x="98" y="85" width="80" height="10" rx="5" fill="#9A3F2A" opacity="0.35"/>
+              <rect x="80" y="166" width="132" height="40" rx="20" fill="#DFF0DB" stroke="#2D6B48" stroke-width="2.5"/>
+              <g font-family="DM Sans, Arial, sans-serif" font-weight="700" font-size="24" fill="#0F2D1E" text-anchor="middle">
+                <text x="100" y="146">M</text><text x="146" y="146">A</text><text x="192" y="146">R</text><text x="238" y="146">F</text>
+                <text x="100" y="194" fill="#2D6B48">S</text><text x="146" y="194" fill="#2D6B48">O</text><text x="192" y="194" fill="#2D6B48">L</text><text x="238" y="194">T</text>
+                <text x="100" y="242">P</text><text x="146" y="242">C</text><text x="192" y="242">A</text><text x="238" y="242">S</text>
+              </g>
+            </g>
+            <!-- Fitxa: pregunta -->
+            <g transform="rotate(7 330 236)" filter="url(#pas-ombra)">
+              <rect x="236" y="160" width="196" height="160" rx="24" fill="#FFFFFF"/>
+              <rect x="236" y="160" width="196" height="44" rx="22" fill="#FBF1DC"/>
+              <rect x="236" y="186" width="196" height="18" fill="#FBF1DC"/>
+              <circle cx="264" cy="182" r="14" fill="#7A5408"/>
+              <text x="264" y="189" font-family="Georgia, serif" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">?</text>
+              <rect x="256" y="222" width="150" height="11" rx="5.5" fill="#0F2D1E" opacity="0.75"/>
+              <rect x="256" y="242" width="104" height="11" rx="5.5" fill="#0F2D1E" opacity="0.35"/>
+              <rect x="256" y="270" width="74" height="32" rx="16" fill="#2D6B48"/>
+              <path d="M270 286l6 6 12-13" stroke="#FFFFFF" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="338" y="270" width="74" height="32" rx="16" fill="#F5F0E8" stroke="#98BE95" stroke-width="2"/>
+            </g>
+            <!-- Peça de trencaclosques -->
+            <g transform="rotate(14 344 92)">
+              <path d="M308 62h22a14 14 0 1 1 28 0h22v24a14 14 0 1 1 0 28v24h-72z" fill="#D9825E"/>
+              <path d="M308 62h22a14 14 0 1 1 28 0h22v24a14 14 0 1 1 0 28v24h-72z" fill="none" stroke="#9A3F2A" stroke-width="2.5" stroke-linejoin="round" opacity="0.5"/>
+            </g>
+            <!-- Bombeta -->
+            <g transform="translate(70 300)">
+              <circle cx="26" cy="26" r="30" fill="#FBF1DC"/>
+              <path d="M26 8a15 15 0 0 0-9 27c2 2 3 4 3 6v3h12v-3c0-2 1-4 3-6A15 15 0 0 0 26 8z" fill="#F2C14E" stroke="#7A5408" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M21 50h10" stroke="#7A5408" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <!-- Llapis -->
+            <g transform="rotate(-38 420 220)">
+              <rect x="360" y="210" width="96" height="20" rx="4" fill="#F2C14E"/>
+              <rect x="360" y="210" width="16" height="20" rx="3" fill="#D9825E"/>
+              <path d="M456 210l22 10-22 10z" fill="#F5E6C8"/>
+              <path d="M470 216.4l8 3.6-8 3.6z" fill="#0F2D1E"/>
+            </g>
+            <!-- Espurnes -->
+            <path d="M210 42l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#F2C14E"/>
+            <path d="M160 340l3.5 9 9 3.5-9 3.5-3.5 9-3.5-9-9-3.5 9-3.5z" fill="#6DBF85"/>
+            <path d="M446 140l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#D9825E"/>
+          </svg>
+        </div>
       </div>
-    </div>
+    </header>
 
-    <section class="section">
-      <!-- Com funciona -->
-      <div class="pastimes-howto">
-        <div class="pastimes-howto-item">
-          <span class="pastimes-howto-num">1</span>
-          <p data-i18n="pas.how1">Toca les respostes amb el dit o el ratolí.</p>
-        </div>
-        <div class="pastimes-howto-item">
-          <span class="pastimes-howto-num">2</span>
-          <p data-i18n="pas.how2">Quan vulguis, obre «Veure la solució».</p>
-        </div>
-        <div class="pastimes-howto-item">
-          <span class="pastimes-howto-num">3</span>
-          <p data-i18n="pas.how3">També pots imprimir-ho i fer-ho amb bolígraf.</p>
-        </div>
-      </div>
-
-      <!-- ═══ Paraules i llenguatge ═══ -->
-      <h2 class="pastimes-cat-title"><svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span data-i18n="pas.cat.paraules">Paraules i llenguatge</span></h2>
-      <div class="pastimes-grid">
-
-        <div class="pastime-card">
-          <div class="pastime-head">
-            <span class="pastime-num">1</span>
-            <span class="pastime-level level-suau" data-i18n="pas.level.suau">Suau</span>
-          </div>
-          <p class="pastime-question" data-i18n="pas.p1.q">Quina paraula no pertany al grup?</p>
-          <div class="pastime-options">
-            <label class="pastime-option"><input type="radio" name="p1"><span data-i18n="pas.p1.a">Poma</span></label>
-            <label class="pastime-option"><input type="radio" name="p1"><span data-i18n="pas.p1.b">Pera</span></label>
-            <label class="pastime-option"><input type="radio" name="p1"><span data-i18n="pas.p1.c">Plàtan</span></label>
-            <label class="pastime-option"><input type="radio" name="p1"><span data-i18n="pas.p1.d">Cadira</span></label>
-          </div>
-          <details class="pastime-solution"><summary data-i18n="pas.sol">Veure la solució</summary><p data-i18n="pas.p1.sol">La resposta és «Cadira»: les altres tres són fruites.</p></details>
-        </div>
-
-        <div class="pastime-card">
-          <div class="pastime-head">
-            <span class="pastime-num">2</span>
-            <span class="pastime-level level-suau" data-i18n="pas.level.suau">Suau</span>
-          </div>
-          <p class="pastime-question" data-i18n="pas.p2.q">Quina paraula no pertany al grup?</p>
-          <div class="pastime-options">
-            <label class="pastime-option"><input type="radio" name="p2"><span data-i18n="pas.p2.a">Badalona</span></label>
-            <label class="pastime-option"><input type="radio" name="p2"><span data-i18n="pas.p2.b">Barcelona</span></label>
-            <label class="pastime-option"><input type="radio" name="p2"><span data-i18n="pas.p2.c">Girona</span></label>
-            <label class="pastime-option"><input type="radio" name="p2"><span data-i18n="pas.p2.d">Guitarra</span></label>
-          </div>
-          <details class="pastime-solution"><summary data-i18n="pas.sol">Veure la solució</summary><p data-i18n="pas.p2.sol">La resposta és «Guitarra»: les altres tres són ciutats catalanes.</p></details>
-        </div>
-
-        <div class="pastime-card">
-          <div class="pastime-head">
-            <span class="pastime-num">3</span>
-            <span class="pastime-level level-mitja" data-i18n="pas.level.mitja">Una mica més</span>
-          </div>
-          <p class="pastime-question" data-i18n="pas.p3.q">Com acaba aquest refrany? «Qui matina...»</p>
-          <div class="pastime-options">
-            <label class="pastime-option"><input type="radio" name="p3"><span data-i18n="pas.p3.a">fa forat</span></label>
-            <label class="pastime-option"><input type="radio" name="p3"><span data-i18n="pas.p3.b">fa el cafè</span></label>
-            <label class="pastime-option"><input type="radio" name="p3"><span data-i18n="pas.p3.c">Déu l'ajuda</span></label>
-          </div>
-          <details class="pastime-solution"><summary data-i18n="pas.sol">Veure la solució</summary><p data-i18n="pas.p3.sol">La resposta és «Déu l'ajuda»: qui es lleva d'hora té més bona sort.</p></details>
-        </div>
-
-        <div class="pastime-card">
-          <div class="pastime-head">
-            <span class="pastime-num">4</span>
-            <span class="pastime-level level-mitja" data-i18n="pas.level.mitja">Una mica més</span>
-          </div>
-          <p class="pastime-question" data-i18n="pas.p4.q">Com acaba aquest refrany? «A poc a poc...»</p>
-          <div class="pastime-options">
-            <label class="pastime-option"><input type="radio" name="p4"><span data-i18n="pas.p4.a">i bona lletra</span></label>
-            <label class="pastime-option"><input type="radio" name="p4"><span data-i18n="pas.p4.b">i sempre tard</span></label>
-            <label class="pastime-option"><input type="radio" name="p4"><span data-i18n="pas.p4.c">i mai arribes</span></label>
-          </div>
-          <details class="pastime-solution"><summary data-i18n="pas.sol">Veure la solució</summary><p data-i18n="pas.p4.sol">La resposta és «i bona lletra»: fer les coses amb calma surten millor.</p></details>
-        </div>
-
-      </div>
-
-      <!-- ═══ Atenció i observació ═══ -->
-      <h2 class="pastimes-cat-title"><svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><span data-i18n="pas.cat.atencio">Atenció i observació</span></h2>
-      <div class="pastimes-grid">
-
-        <div class="pastime-card">
-          <div class="pastime-head">
-            <span class="pastime-num">5</span>
-            <span class="pastime-level level-mitja" data-i18n="pas.level.mitja">Una mica més</span>
-          </div>
-          <p class="pastime-question" data-i18n="pas.p5.q">Marca totes les paraules relacionades amb el mar</p>
-          <div class="pastime-options">
-            <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p5.a">Onada</span></label>
-            <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p5.b">Vaixell</span></label>
-            <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p5.c">Cadira</span></label>
-            <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p5.d">Platja</span></label>
-            <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p5.e">Forn</span></label>
-            <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p5.f">Peix</span></label>
-          </div>
-          <details class="pastime-solution"><summary data-i18n="pas.sol">Veure la solució</summary><p data-i18n="pas.p5.sol">Onada, Vaixell, Platja i Peix són del mar. Cadira i Forn no hi tenen relació.</p></details>
-        </div>
-
-        <div class="pastime-card">
-          <div class="pastime-head">
-            <span class="pastime-num">6</span>
-            <span class="pastime-level level-suau" data-i18n="pas.level.suau">Suau</span>
-          </div>
-          <p class="pastime-question" data-i18n="pas.p6.q">Marca les paraules que comencen per la lletra M</p>
-          <div class="pastime-options">
-            <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p6.a">Mar</span></label>
-            <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p6.b">Taula</span></label>
-            <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p6.c">Muntanya</span></label>
-            <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p6.d">Cotxe</span></label>
-            <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p6.e">Meló</span></label>
-            <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p6.f">Porta</span></label>
-          </div>
-          <details class="pastime-solution"><summary data-i18n="pas.sol">Veure la solució</summary><p data-i18n="pas.p6.sol">Mar, Muntanya i Meló comencen per M.</p></details>
-        </div>
-
+    <section class="section pas-section">
+      <!-- Capçalera del full imprès -->
+      <div class="print-only pas-print-cap">
+        <img src="/assets/logo-comunitat.png" alt="Comunitat NexSocial" width="648" height="200">
+        <p class="pas-print-titol" data-i18n="pas.h1">Passatemps</p>
       </div>
 
-      <!-- ═══ Busca les diferències (JOC ESPECIAL) ═══ -->
-      <h2 class="pastimes-cat-title"><svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span data-i18n="pas.cat.difs">Busca les diferències</span></h2>
-      <div class="pastime-card pastime-card-wide">
-        <div class="pastime-head">
-          <span class="pastime-num">7</span>
-          <span class="pastime-level level-repte" data-i18n="pas.level.repte">Repte</span>
+      <!-- El repte d'avui (js/passatemps.js tria una fitxa diferent cada dia) -->
+      <section class="pas-avui" id="pas-avui" aria-labelledby="pas-avui-titol" hidden>
+        <div class="pas-avui-text">
+          <p class="pas-avui-data" id="pas-avui-data"></p>
+          <h2 id="pas-avui-titol" data-i18n="pas.avui">El repte d'avui</h2>
+          <p data-i18n="pas.avui_sub">Cada dia en surt un de diferent. T'hi atreveixes?</p>
         </div>
-        <p class="pastime-question" data-i18n="pas.dif.q">Aquestes dues fotos de la platja de Badalona tenen 5 diferències. Les trobes totes?</p>
-        <div class="dif-images">
-          <figure class="dif-fig">
-            <img src="/assets/dif-a.jpg" alt="Foto original de la platja de Badalona amb el Pont del Petroli" loading="lazy">
-            <figcaption data-i18n="pas.dif.a">Foto 1</figcaption>
-          </figure>
-          <figure class="dif-fig">
-            <img src="/assets/dif-b.jpg" alt="Segona foto de la platja amb cinc canvis per trobar" loading="lazy">
-            <figcaption data-i18n="pas.dif.b">Foto 2 (amb 5 canvis)</figcaption>
-          </figure>
-        </div>
-        <details class="pastime-solution"><summary data-i18n="pas.sol">Veure la solució</summary>
-          <p data-i18n="pas.dif.sol">Les 5 diferències són: 1) el para-sol de la dreta canvia la combinació de colors, 2) apareix un cubell vermell al costat de la dona asseguda a la tovallola, 3) falta un dels banyistes que hi havia a l'aigua, a l'esquerra, 4) apareix una gavina sobre la sorra, prop de les roques, i 5) hi ha una tovallola blava penjada de la barana del pantalà, prop de l'estructura blava.</p>
-        </details>
-      </div>
+        <div class="pas-avui-card" id="pas-avui-card"></div>
+      </section>
 
-      <!-- ═══ Sopa de lletres (JOC ESPECIAL) ═══ -->
-      <h2 class="pastimes-cat-title"><svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg><span data-i18n="pas.cat.sopa">Sopa de lletres</span></h2>
-      <div class="pastime-card pastime-card-wide">
-        <div class="pastime-head">
-          <span class="pastime-num">8</span>
-          <span class="pastime-level level-mitja" data-i18n="pas.level.mitja">Una mica més</span>
-        </div>
-        <p class="pastime-question" data-i18n="pas.sopa.q">Troba aquestes 5 paraules amagades: MAR · SOL · PA · CASA · FLOR</p>
-        <div class="sopa-wrap">
-          <table class="sopa-grid" aria-label="Sopa de lletres">
-            <tbody>
-              <tr><td>M</td><td>A</td><td>R</td><td>X</td><td>T</td><td>F</td></tr>
-              <tr><td>Z</td><td>P</td><td>B</td><td>S</td><td>O</td><td>L</td></tr>
-              <tr><td>C</td><td>A</td><td>S</td><td>A</td><td>K</td><td>O</td></tr>
-              <tr><td>D</td><td>R</td><td>V</td><td>N</td><td>H</td><td>R</td></tr>
-              <tr><td>P</td><td>A</td><td>W</td><td>J</td><td>Q</td><td>G</td></tr>
-              <tr><td>E</td><td>Y</td><td>F</td><td>L</td><td>O</td><td>R</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <details class="pastime-solution"><summary data-i18n="pas.sol">Veure la solució</summary>
-          <p data-i18n="pas.sopa.sol">MAR és a la primera fila. SOL a la segona fila (dreta). CASA a la tercera fila. PA a la columna esquerra (files 4-5) i també a la segona columna. FLOR a l'última fila.</p>
-        </details>
-      </div>
+      <!-- Filtre per categoria -->
+      <div class="pas-filtres" id="pas-filtres" role="group" aria-label="Categories"></div>
 
-      <!-- ═══ Números i lògica ═══ -->
-      <h2 class="pastimes-cat-title"><svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg><span data-i18n="pas.cat.numeros">Números i lògica</span></h2>
-      <div class="pastimes-grid">
+      <section class="pas-cat" data-cat="paraules" id="cat-paraules" aria-labelledby="cat-paraules-titol">
+        <!-- ═══ Paraules i llenguatge ═══ -->
+        <h2 class="pastimes-cat-title" id="cat-paraules-titol"><span class="pas-cat-icon"><svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span data-i18n="pas.cat.paraules">Paraules i llenguatge</span></h2>
+        <div class="pastimes-grid">
 
-        <div class="pastime-card">
-          <div class="pastime-head">
-            <span class="pastime-num">9</span>
-            <span class="pastime-level level-suau" data-i18n="pas.level.suau">Suau</span>
+          <div class="pastime-card">
+            <div class="pastime-head">
+              <span class="pastime-num">1</span>
+              <span class="pastime-level level-suau" data-i18n="pas.level.suau">Suau</span>
+            </div>
+            <p class="pastime-question" data-i18n="pas.p1.q">Quina paraula no pertany al grup?</p>
+            <div class="pastime-options">
+              <label class="pastime-option"><input type="radio" name="p1"><span data-i18n="pas.p1.a">Poma</span></label>
+              <label class="pastime-option"><input type="radio" name="p1"><span data-i18n="pas.p1.b">Pera</span></label>
+              <label class="pastime-option"><input type="radio" name="p1"><span data-i18n="pas.p1.c">Plàtan</span></label>
+              <label class="pastime-option"><input type="radio" name="p1"><span data-i18n="pas.p1.d">Cadira</span></label>
+            </div>
+            <details class="pastime-solution"><summary data-i18n="pas.sol">Veure la solució</summary><p data-i18n="pas.p1.sol">La resposta és «Cadira»: les altres tres són fruites.</p></details>
           </div>
-          <p class="pastime-question" data-i18n="pas.p7.q">Completa la sèrie: 2, 4, 6, 8, ...?</p>
-          <div class="pastime-options">
-            <label class="pastime-option"><input type="radio" name="p7"><span>9</span></label>
-            <label class="pastime-option"><input type="radio" name="p7"><span>10</span></label>
-            <label class="pastime-option"><input type="radio" name="p7"><span>12</span></label>
-          </div>
-          <details class="pastime-solution"><summary data-i18n="pas.sol">Veure la solució</summary><p data-i18n="pas.p7.sol">La resposta és 10: els números van de 2 en 2.</p></details>
-        </div>
 
-        <div class="pastime-card">
+          <div class="pastime-card">
+            <div class="pastime-head">
+              <span class="pastime-num">2</span>
+              <span class="pastime-level level-suau" data-i18n="pas.level.suau">Suau</span>
+            </div>
+            <p class="pastime-question" data-i18n="pas.p2.q">Quina paraula no pertany al grup?</p>
+            <div class="pastime-options">
+              <label class="pastime-option"><input type="radio" name="p2"><span data-i18n="pas.p2.a">Badalona</span></label>
+              <label class="pastime-option"><input type="radio" name="p2"><span data-i18n="pas.p2.b">Barcelona</span></label>
+              <label class="pastime-option"><input type="radio" name="p2"><span data-i18n="pas.p2.c">Girona</span></label>
+              <label class="pastime-option"><input type="radio" name="p2"><span data-i18n="pas.p2.d">Guitarra</span></label>
+            </div>
+            <details class="pastime-solution"><summary data-i18n="pas.sol">Veure la solució</summary><p data-i18n="pas.p2.sol">La resposta és «Guitarra»: les altres tres són ciutats catalanes.</p></details>
+          </div>
+
+          <div class="pastime-card">
+            <div class="pastime-head">
+              <span class="pastime-num">3</span>
+              <span class="pastime-level level-mitja" data-i18n="pas.level.mitja">Una mica més</span>
+            </div>
+            <p class="pastime-question" data-i18n="pas.p3.q">Com acaba aquest refrany? «Qui matina...»</p>
+            <div class="pastime-options">
+              <label class="pastime-option"><input type="radio" name="p3"><span data-i18n="pas.p3.a">fa forat</span></label>
+              <label class="pastime-option"><input type="radio" name="p3"><span data-i18n="pas.p3.b">fa el cafè</span></label>
+              <label class="pastime-option"><input type="radio" name="p3"><span data-i18n="pas.p3.c">Déu l'ajuda</span></label>
+            </div>
+            <details class="pastime-solution"><summary data-i18n="pas.sol">Veure la solució</summary><p data-i18n="pas.p3.sol">La resposta és «Déu l'ajuda»: qui es lleva d'hora té més bona sort.</p></details>
+          </div>
+
+          <div class="pastime-card">
+            <div class="pastime-head">
+              <span class="pastime-num">4</span>
+              <span class="pastime-level level-mitja" data-i18n="pas.level.mitja">Una mica més</span>
+            </div>
+            <p class="pastime-question" data-i18n="pas.p4.q">Com acaba aquest refrany? «A poc a poc...»</p>
+            <div class="pastime-options">
+              <label class="pastime-option"><input type="radio" name="p4"><span data-i18n="pas.p4.a">i bona lletra</span></label>
+              <label class="pastime-option"><input type="radio" name="p4"><span data-i18n="pas.p4.b">i sempre tard</span></label>
+              <label class="pastime-option"><input type="radio" name="p4"><span data-i18n="pas.p4.c">i mai arribes</span></label>
+            </div>
+            <details class="pastime-solution"><summary data-i18n="pas.sol">Veure la solució</summary><p data-i18n="pas.p4.sol">La resposta és «i bona lletra»: fer les coses amb calma surten millor.</p></details>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="pas-cat" data-cat="atencio" id="cat-atencio" aria-labelledby="cat-atencio-titol">
+        <!-- ═══ Atenció i observació ═══ -->
+        <h2 class="pastimes-cat-title" id="cat-atencio-titol"><span class="pas-cat-icon"><svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span><span data-i18n="pas.cat.atencio">Atenció i observació</span></h2>
+        <div class="pastimes-grid">
+
+          <div class="pastime-card">
+            <div class="pastime-head">
+              <span class="pastime-num">5</span>
+              <span class="pastime-level level-mitja" data-i18n="pas.level.mitja">Una mica més</span>
+            </div>
+            <p class="pastime-question" data-i18n="pas.p5.q">Marca totes les paraules relacionades amb el mar</p>
+            <div class="pastime-options">
+              <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p5.a">Onada</span></label>
+              <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p5.b">Vaixell</span></label>
+              <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p5.c">Cadira</span></label>
+              <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p5.d">Platja</span></label>
+              <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p5.e">Forn</span></label>
+              <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p5.f">Peix</span></label>
+            </div>
+            <details class="pastime-solution"><summary data-i18n="pas.sol">Veure la solució</summary><p data-i18n="pas.p5.sol">Onada, Vaixell, Platja i Peix són del mar. Cadira i Forn no hi tenen relació.</p></details>
+          </div>
+
+          <div class="pastime-card">
+            <div class="pastime-head">
+              <span class="pastime-num">6</span>
+              <span class="pastime-level level-suau" data-i18n="pas.level.suau">Suau</span>
+            </div>
+            <p class="pastime-question" data-i18n="pas.p6.q">Marca les paraules que comencen per la lletra M</p>
+            <div class="pastime-options">
+              <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p6.a">Mar</span></label>
+              <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p6.b">Taula</span></label>
+              <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p6.c">Muntanya</span></label>
+              <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p6.d">Cotxe</span></label>
+              <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p6.e">Meló</span></label>
+              <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p6.f">Porta</span></label>
+            </div>
+            <details class="pastime-solution"><summary data-i18n="pas.sol">Veure la solució</summary><p data-i18n="pas.p6.sol">Mar, Muntanya i Meló comencen per M.</p></details>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="pas-cat" data-cat="difs" id="cat-difs" aria-labelledby="cat-difs-titol">
+        <!-- ═══ Busca les diferències (JOC ESPECIAL) ═══ -->
+        <h2 class="pastimes-cat-title" id="cat-difs-titol"><span class="pas-cat-icon"><svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span data-i18n="pas.cat.difs">Busca les diferències</span></h2>
+        <div class="pastime-card pastime-card-wide">
           <div class="pastime-head">
-            <span class="pastime-num">10</span>
+            <span class="pastime-num">7</span>
             <span class="pastime-level level-repte" data-i18n="pas.level.repte">Repte</span>
           </div>
-          <p class="pastime-question" data-i18n="pas.p8.q">Compres pa (1,20 €) i llet (0,95 €). Quant pagues en total?</p>
-          <div class="pastime-options">
-            <label class="pastime-option"><input type="radio" name="p8"><span>2,00 €</span></label>
-            <label class="pastime-option"><input type="radio" name="p8"><span>2,15 €</span></label>
-            <label class="pastime-option"><input type="radio" name="p8"><span>2,25 €</span></label>
+          <p class="pastime-question" data-i18n="pas.dif.q">Aquestes dues fotos de la platja de Badalona tenen 5 diferències. Les trobes totes?</p>
+          <div class="dif-images">
+            <figure class="dif-fig">
+              <img src="/assets/dif-a.jpg" alt="Foto original de la platja de Badalona amb el Pont del Petroli" loading="lazy">
+              <figcaption data-i18n="pas.dif.a">Foto 1</figcaption>
+            </figure>
+            <figure class="dif-fig">
+              <img src="/assets/dif-b.jpg" alt="Segona foto de la platja amb cinc canvis per trobar" loading="lazy">
+              <figcaption data-i18n="pas.dif.b">Foto 2 (amb 5 canvis)</figcaption>
+            </figure>
           </div>
-          <details class="pastime-solution"><summary data-i18n="pas.sol">Veure la solució</summary><p data-i18n="pas.p8.sol">La resposta és 2,15 €.</p></details>
+          <details class="pastime-solution"><summary data-i18n="pas.sol">Veure la solució</summary>
+            <p data-i18n="pas.dif.sol">Les 5 diferències són: 1) el para-sol de la dreta canvia la combinació de colors, 2) apareix un cubell vermell al costat de la dona asseguda a la tovallola, 3) falta un dels banyistes que hi havia a l'aigua, a l'esquerra, 4) apareix una gavina sobre la sorra, prop de les roques, i 5) hi ha una tovallola blava penjada de la barana del pantalà, prop de l'estructura blava.</p>
+          </details>
         </div>
+      </section>
 
-      </div>
-
-      <!-- ═══ Records i cultura ═══ -->
-      <h2 class="pastimes-cat-title"><svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span data-i18n="pas.cat.records">Records i cultura</span></h2>
-      <div class="pastimes-grid">
-
-        <div class="pastime-card">
+      <section class="pas-cat" data-cat="sopa" id="cat-sopa" aria-labelledby="cat-sopa-titol">
+        <!-- ═══ Sopa de lletres (JOC ESPECIAL) ═══ -->
+        <h2 class="pastimes-cat-title" id="cat-sopa-titol"><span class="pas-cat-icon"><svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></span><span data-i18n="pas.cat.sopa">Sopa de lletres</span></h2>
+        <div class="pastime-card pastime-card-wide">
           <div class="pastime-head">
-            <span class="pastime-num">11</span>
+            <span class="pastime-num">8</span>
             <span class="pastime-level level-mitja" data-i18n="pas.level.mitja">Una mica més</span>
           </div>
-          <p class="pastime-question" data-i18n="pas.p9.q">Quina d'aquestes cançons és de Joan Manuel Serrat?</p>
-          <div class="pastime-options">
-            <label class="pastime-option"><input type="radio" name="p9"><span data-i18n="pas.p9.a">Paraules d'amor</span></label>
-            <label class="pastime-option"><input type="radio" name="p9"><span data-i18n="pas.p9.b">Made in Spain</span></label>
-            <label class="pastime-option"><input type="radio" name="p9"><span data-i18n="pas.p9.c">La Barcelona</span></label>
+          <p class="pastime-question" data-i18n="pas.sopa.q">Troba aquestes 5 paraules amagades: MAR · SOL · PA · CASA · FLOR</p>
+          <div class="sopa-wrap">
+            <table class="sopa-grid" aria-label="Sopa de lletres">
+              <tbody>
+                <tr><td>M</td><td>A</td><td>R</td><td>X</td><td>T</td><td>F</td></tr>
+                <tr><td>Z</td><td>P</td><td>B</td><td>S</td><td>O</td><td>L</td></tr>
+                <tr><td>C</td><td>A</td><td>S</td><td>A</td><td>K</td><td>O</td></tr>
+                <tr><td>D</td><td>R</td><td>V</td><td>N</td><td>H</td><td>R</td></tr>
+                <tr><td>P</td><td>A</td><td>W</td><td>J</td><td>Q</td><td>G</td></tr>
+                <tr><td>E</td><td>Y</td><td>F</td><td>L</td><td>O</td><td>R</td></tr>
+              </tbody>
+            </table>
           </div>
-          <details class="pastime-solution"><summary data-i18n="pas.sol">Veure la solució</summary><p data-i18n="pas.p9.sol">La resposta és «Paraules d'amor».</p></details>
+          <details class="pastime-solution"><summary data-i18n="pas.sol">Veure la solució</summary>
+            <p data-i18n="pas.sopa.sol">MAR és a la primera fila. SOL a la segona fila (dreta). CASA a la tercera fila. PA a la columna esquerra (files 4-5) i també a la segona columna. FLOR a l'última fila.</p>
+          </details>
         </div>
+      </section>
 
-        <div class="pastime-card">
-          <div class="pastime-head">
-            <span class="pastime-num">12</span>
-            <span class="pastime-level level-suau" data-i18n="pas.level.suau">Suau</span>
+      <section class="pas-cat" data-cat="numeros" id="cat-numeros" aria-labelledby="cat-numeros-titol">
+        <!-- ═══ Números i lògica ═══ -->
+        <h2 class="pastimes-cat-title" id="cat-numeros-titol"><span class="pas-cat-icon"><svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg></span><span data-i18n="pas.cat.numeros">Números i lògica</span></h2>
+        <div class="pastimes-grid">
+
+          <div class="pastime-card">
+            <div class="pastime-head">
+              <span class="pastime-num">9</span>
+              <span class="pastime-level level-suau" data-i18n="pas.level.suau">Suau</span>
+            </div>
+            <p class="pastime-question" data-i18n="pas.p7.q">Completa la sèrie: 2, 4, 6, 8, ...?</p>
+            <div class="pastime-options">
+              <label class="pastime-option"><input type="radio" name="p7"><span>9</span></label>
+              <label class="pastime-option"><input type="radio" name="p7"><span>10</span></label>
+              <label class="pastime-option"><input type="radio" name="p7"><span>12</span></label>
+            </div>
+            <details class="pastime-solution"><summary data-i18n="pas.sol">Veure la solució</summary><p data-i18n="pas.p7.sol">La resposta és 10: els números van de 2 en 2.</p></details>
           </div>
-          <p class="pastime-question" data-i18n="pas.p10.q">Quin d'aquests balls és tradicional català?</p>
-          <div class="pastime-options">
-            <label class="pastime-option"><input type="radio" name="p10"><span data-i18n="pas.p10.a">Sardana</span></label>
-            <label class="pastime-option"><input type="radio" name="p10"><span data-i18n="pas.p10.b">Tango</span></label>
-            <label class="pastime-option"><input type="radio" name="p10"><span data-i18n="pas.p10.c">Vals</span></label>
+
+          <div class="pastime-card">
+            <div class="pastime-head">
+              <span class="pastime-num">10</span>
+              <span class="pastime-level level-repte" data-i18n="pas.level.repte">Repte</span>
+            </div>
+            <p class="pastime-question" data-i18n="pas.p8.q">Compres pa (1,20 €) i llet (0,95 €). Quant pagues en total?</p>
+            <div class="pastime-options">
+              <label class="pastime-option"><input type="radio" name="p8"><span>2,00 €</span></label>
+              <label class="pastime-option"><input type="radio" name="p8"><span>2,15 €</span></label>
+              <label class="pastime-option"><input type="radio" name="p8"><span>2,25 €</span></label>
+            </div>
+            <details class="pastime-solution"><summary data-i18n="pas.sol">Veure la solució</summary><p data-i18n="pas.p8.sol">La resposta és 2,15 €.</p></details>
           </div>
-          <details class="pastime-solution"><summary data-i18n="pas.sol">Veure la solució</summary><p data-i18n="pas.p10.sol">La resposta és «Sardana».</p></details>
+
         </div>
+      </section>
 
-      </div>
+      <section class="pas-cat" data-cat="records" id="cat-records" aria-labelledby="cat-records-titol">
+        <!-- ═══ Records i cultura ═══ -->
+        <h2 class="pastimes-cat-title" id="cat-records-titol"><span class="pas-cat-icon"><svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><span data-i18n="pas.cat.records">Records i cultura</span></h2>
+        <div class="pastimes-grid">
 
-      <!-- ═══ Vida quotidiana ═══ -->
-      <h2 class="pastimes-cat-title"><svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 3l9 6.5V21a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 22V12h6v10"/></svg><span data-i18n="pas.cat.vida">Vida quotidiana</span></h2>
-      <div class="pastimes-grid">
-
-        <div class="pastime-card">
-          <div class="pastime-head">
-            <span class="pastime-num">13</span>
-            <span class="pastime-level level-mitja" data-i18n="pas.level.mitja">Una mica més</span>
+          <div class="pastime-card">
+            <div class="pastime-head">
+              <span class="pastime-num">11</span>
+              <span class="pastime-level level-mitja" data-i18n="pas.level.mitja">Una mica més</span>
+            </div>
+            <p class="pastime-question" data-i18n="pas.p9.q">Quina d'aquestes cançons és de Joan Manuel Serrat?</p>
+            <div class="pastime-options">
+              <label class="pastime-option"><input type="radio" name="p9"><span data-i18n="pas.p9.a">Paraules d'amor</span></label>
+              <label class="pastime-option"><input type="radio" name="p9"><span data-i18n="pas.p9.b">Made in Spain</span></label>
+              <label class="pastime-option"><input type="radio" name="p9"><span data-i18n="pas.p9.c">La Barcelona</span></label>
+            </div>
+            <details class="pastime-solution"><summary data-i18n="pas.sol">Veure la solució</summary><p data-i18n="pas.p9.sol">La resposta és «Paraules d'amor».</p></details>
           </div>
-          <p class="pastime-question" data-i18n="pas.p11.q">Marca el que necessites per fer una truita de patates</p>
-          <div class="pastime-options">
-            <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p11.a">Ous</span></label>
-            <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p11.b">Patates</span></label>
-            <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p11.c">Oli</span></label>
-            <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p11.d">Sabó</span></label>
-            <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p11.e">Sal</span></label>
-            <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p11.f">Cotxe</span></label>
+
+          <div class="pastime-card">
+            <div class="pastime-head">
+              <span class="pastime-num">12</span>
+              <span class="pastime-level level-suau" data-i18n="pas.level.suau">Suau</span>
+            </div>
+            <p class="pastime-question" data-i18n="pas.p10.q">Quin d'aquests balls és tradicional català?</p>
+            <div class="pastime-options">
+              <label class="pastime-option"><input type="radio" name="p10"><span data-i18n="pas.p10.a">Sardana</span></label>
+              <label class="pastime-option"><input type="radio" name="p10"><span data-i18n="pas.p10.b">Tango</span></label>
+              <label class="pastime-option"><input type="radio" name="p10"><span data-i18n="pas.p10.c">Vals</span></label>
+            </div>
+            <details class="pastime-solution"><summary data-i18n="pas.sol">Veure la solució</summary><p data-i18n="pas.p10.sol">La resposta és «Sardana».</p></details>
           </div>
-          <details class="pastime-solution"><summary data-i18n="pas.sol">Veure la solució</summary><p data-i18n="pas.p11.sol">Ous, Patates, Oli i Sal. El Sabó i el Cotxe no hi tenen res a veure.</p></details>
+
         </div>
+      </section>
 
-        <div class="pastime-card">
-          <div class="pastime-head">
-            <span class="pastime-num">14</span>
-            <span class="pastime-level level-suau" data-i18n="pas.level.suau">Suau</span>
+      <section class="pas-cat" data-cat="vida" id="cat-vida" aria-labelledby="cat-vida-titol">
+        <!-- ═══ Vida quotidiana ═══ -->
+        <h2 class="pastimes-cat-title" id="cat-vida-titol"><span class="pas-cat-icon"><svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 3l9 6.5V21a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 22V12h6v10"/></svg></span><span data-i18n="pas.cat.vida">Vida quotidiana</span></h2>
+        <div class="pastimes-grid">
+
+          <div class="pastime-card">
+            <div class="pastime-head">
+              <span class="pastime-num">13</span>
+              <span class="pastime-level level-mitja" data-i18n="pas.level.mitja">Una mica més</span>
+            </div>
+            <p class="pastime-question" data-i18n="pas.p11.q">Marca el que necessites per fer una truita de patates</p>
+            <div class="pastime-options">
+              <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p11.a">Ous</span></label>
+              <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p11.b">Patates</span></label>
+              <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p11.c">Oli</span></label>
+              <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p11.d">Sabó</span></label>
+              <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p11.e">Sal</span></label>
+              <label class="pastime-option"><input type="checkbox"><span data-i18n="pas.p11.f">Cotxe</span></label>
+            </div>
+            <details class="pastime-solution"><summary data-i18n="pas.sol">Veure la solució</summary><p data-i18n="pas.p11.sol">Ous, Patates, Oli i Sal. El Sabó i el Cotxe no hi tenen res a veure.</p></details>
           </div>
-          <p class="pastime-question" data-i18n="pas.p12.q">Quin d'aquests passos fas primer quan et lleves al matí?</p>
-          <div class="pastime-options">
-            <label class="pastime-option"><input type="radio" name="p12"><span data-i18n="pas.p12.a">Rentar-se la cara</span></label>
-            <label class="pastime-option"><input type="radio" name="p12"><span data-i18n="pas.p12.b">Sortir de casa</span></label>
-            <label class="pastime-option"><input type="radio" name="p12"><span data-i18n="pas.p12.c">Dinar</span></label>
+
+          <div class="pastime-card">
+            <div class="pastime-head">
+              <span class="pastime-num">14</span>
+              <span class="pastime-level level-suau" data-i18n="pas.level.suau">Suau</span>
+            </div>
+            <p class="pastime-question" data-i18n="pas.p12.q">Quin d'aquests passos fas primer quan et lleves al matí?</p>
+            <div class="pastime-options">
+              <label class="pastime-option"><input type="radio" name="p12"><span data-i18n="pas.p12.a">Rentar-se la cara</span></label>
+              <label class="pastime-option"><input type="radio" name="p12"><span data-i18n="pas.p12.b">Sortir de casa</span></label>
+              <label class="pastime-option"><input type="radio" name="p12"><span data-i18n="pas.p12.c">Dinar</span></label>
+            </div>
+            <details class="pastime-solution"><summary data-i18n="pas.sol">Veure la solució</summary><p data-i18n="pas.p12.sol">La resposta és «Rentar-se la cara».</p></details>
           </div>
-          <details class="pastime-solution"><summary data-i18n="pas.sol">Veure la solució</summary><p data-i18n="pas.p12.sol">La resposta és «Rentar-se la cara».</p></details>
+
         </div>
-
-      </div>
+      </section>
 
       <div class="pastimes-cta-print">
         <button type="button" onclick="window.print()" class="btn btn-secondary btn-lg pastimes-print-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></svg><span data-i18n="pas.printbtn">Imprimir aquests passatemps</span></button>
       </div>
+
+      <!-- Només en imprimir: full de solucions -->
+      <section class="print-only pas-solucions" aria-hidden="true">
+        <h2 data-i18n="pas.solucions">Solucions</h2>
+        <ol id="pas-solucions"></ol>
+        <p class="pas-print-peu" data-i18n="pas.print_peu">Més passatemps a comunitat.nexsocial.org/passatemps</p>
+      </section>
 
       <p class="pastimes-more" data-i18n="pas.more">Anirem afegint més passatemps cada mes. Si tens una idea o un refrany que t'agradaria veure aquí, digues-nos-ho per WhatsApp!</p>
     </section>
   </main>
   <div id="footer-placeholder"></div>
 
-  <script src="/js/main.js?v=67"></script>
+  <script src="/js/main.js?v=69"></script>
   <script src="/js/data.js?v=64"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
@@ -328,6 +427,7 @@
       });
     });
   </script>
+  <script src="/js/passatemps.js?v=1"></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4633e2458bba49eab9dc7c8eb543bb30"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -631,7 +631,88 @@ function bindInscripcio(ev, events, placesEv, espera = false) {
   pinta();
 }
 
+/* ═══ Ja celebrades (històric públic + comptador global) ═══
+   Dades de /api/events?historic=1 (sense dades personals). Es mostren
+   les 6 més recents i la resta amb "Veure'n més". */
+const TXT_HIST = {
+  ca: { titol: 'Ja celebrades', sub: 'El que ja hem fet junts als barris de Badalona.',
+        tallers: 'tallers fets i en marxa', activitats: 'activitats celebrades', participants: 'participants',
+        taller: 'Taller', activitat: 'Activitat', esdeveniment: 'Esdeveniment', des: 'Des de', mes: "Veure'n més" },
+  es: { titol: 'Ya celebradas', sub: 'Lo que ya hemos hecho juntos en los barrios de Badalona.',
+        tallers: 'talleres hechos y en marcha', activitats: 'actividades celebradas', participants: 'participantes',
+        taller: 'Taller', activitat: 'Actividad', esdeveniment: 'Evento', des: 'Desde', mes: 'Ver más' }
+};
+const PLACEHOLDER_HIST = { taller: '/assets/placeholder-taller.svg', activitat: '/assets/placeholder-mensual.svg', esdeveniment: '/assets/placeholder-tablao.svg' };
+
+function quanHist(it, lang) {
+  const loc = lang === 'ca' ? 'ca-ES' : 'es-ES';
+  const mes = iso => new Intl.DateTimeFormat(loc, { month: 'long', year: 'numeric' }).format(new Date(iso + 'T12:00:00'))
+    .replace(/\s+de\s+(\d{4})$/, ' $1').replace(/\s+del\s+(\d{4})$/, ' $1');
+  if (it.tipus !== 'taller' || it.des === it.fins) {
+    return new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(it.des + 'T12:00:00'));
+  }
+  if (!it.fins) return `${TXT_HIST[lang].des} ${mes(it.des)}`;
+  const a = mes(it.des), b = mes(it.fins);
+  if (a === b) return a;
+  const nomesMes = iso => new Intl.DateTimeFormat(loc, { month: 'long' }).format(new Date(iso + 'T12:00:00'));
+  return it.des.slice(0, 4) === it.fins.slice(0, 4) ? `${nomesMes(it.des)} – ${b}` : `${a} – ${b}`;
+}
+
+function histCardHTML(it, lang) {
+  const t = TXT_HIST[lang];
+  const titol = L(it.titol);
+  const img = it.imatge || it.cartell || PLACEHOLDER_HIST[it.tipus];
+  const lupa = it.cartell ? `<button type="button" class="cartell-lupa" data-cartell="${esc(it.cartell)}"
+      data-cartell-alt="${esc(T('ev.cartell_alt') + ': ' + titol)}" aria-label="${esc(T('ev.cartell_veure') + ': ' + titol)}">${LUPA_HIST}</button>` : '';
+  return `
+    <li class="hist-card">
+      <div class="hist-img"><img src="${esc(img)}" alt="" loading="lazy" width="600" height="400">${lupa}</div>
+      <div class="hist-body">
+        <span class="hist-tipus">${esc(t[it.tipus] || '')}</span>
+        <h3 class="hist-nom">${esc(titol)}</h3>
+        <p class="hist-meta">${esc(L(it.entitat))}${L(it.entitat) ? ' · ' : ''}${esc(quanHist(it, lang))}</p>
+      </div>
+    </li>`;
+}
+const LUPA_HIST = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+
+async function renderHistoric() {
+  const caixa = qs('#agenda-historic');
+  if (!caixa) return;
+  let dades;
+  try {
+    const r = await fetch('/api/events?historic=1');
+    if (!r.ok) return;
+    dades = await r.json();
+  } catch { return; }
+  const items = Array.isArray(dades?.items) ? dades.items : [];
+  const x = dades?.xifres || {};
+  if (!items.length && !x.tallers && !x.activitats) return;
+  const lang = window.NX.getLang();
+  const t = TXT_HIST[lang];
+  const part = Number(x.participants) || 0;
+  const partTxt = part >= 20 ? `+${Math.floor(part / 10) * 10}` : String(part);
+  const xifra = (n, txt) => n ? `<li><strong>${esc(String(n))}</strong><span>${esc(txt)}</span></li>` : '';
+  const VISIBLES = 6;
+  caixa.innerHTML = `
+    <h2 class="hist-titol" id="hist-titol">${esc(t.titol)}</h2>
+    <p class="hist-sub">${esc(t.sub)}</p>
+    <ul class="hist-xifres">${xifra(x.tallers, t.tallers)}${xifra(x.activitats, t.activitats)}${part ? xifra(partTxt, t.participants) : ''}</ul>
+    ${items.length ? `<ul class="hist-grid">${items.map((it, i) => histCardHTML(it, lang).replace('<li class="hist-card">',
+        `<li class="hist-card"${i >= VISIBLES ? ' hidden' : ''}>`)).join('')}</ul>` : ''}
+    ${items.length > VISIBLES ? `<div class="hist-peu"><button type="button" class="btn btn-secondary hist-mes">${esc(t.mes)} (${items.length - VISIBLES})</button></div>` : ''}`;
+  caixa.hidden = false;
+  caixa.querySelector('.hist-mes')?.addEventListener('click', e => {
+    const amagades = [...caixa.querySelectorAll('.hist-card[hidden]')];
+    amagades.forEach(li => { li.hidden = false; });
+    amagades[0]?.querySelector('.hist-nom')?.setAttribute('tabindex', '-1');
+    amagades[0]?.querySelector('.hist-nom')?.focus();
+    e.currentTarget.parentElement.remove();
+  });
+}
+
 // Auto-init segons pàgina
+if (qs('#agenda-historic'))  renderHistoric();
 if (qs('#events-list'))     renderAgenda();
 if (qs('#events-grid-list')) renderGrid();
 if (qs('#event-detail'))    renderDetail();

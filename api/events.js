@@ -65,8 +65,112 @@ function ambEdicio(ev, dc) {
   };
 }
 
+/* ── Històric públic ("Ja celebrades" a l'Agenda) ──────────────
+   GET /api/events?historic=1 → { xifres, items }
+   · Tallers fets: arxivats que van començar i tallers d'un sol dia ja passats.
+   · Activitats i esdeveniments: cada sessió passada (amb la seva edició, sql/34).
+   · Xifres: tallers començats (fets i en marxa), activitats celebrades i participants (persones diferents
+     amb alguna assistència marcada + comptadors de les activitats obertes).
+   Sense cap dada personal: només recomptes. Les còpies (mateix títol i lloc)
+   compten una vegada. */
+const normal = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+const ca = o => (o && typeof o === 'object' ? (o.ca || o.es || '') : String(o || ''));
+
+async function totes(sb, taula, cols, filtre) {
+  const out = [];
+  for (let des = 0; ; des += 1000) {
+    let q = sb.from(taula).select(cols).range(des, des + 999);
+    if (filtre) q = filtre(q);
+    const { data, error } = await q;
+    if (error) throw error;
+    out.push(...(data || []));
+    if (!data || data.length < 1000) return out;
+  }
+}
+
+async function historic(sb) {
+  const hui = avuiISO();
+  const [events, reserves, assist] = await Promise.all([
+    totes(sb, 'events', 'id,titol,entitat,tipo,estat,recurrencia,data,imatge,cartell,sessions_afegides,sessions_tretes,edicions,assistents_sessio'),
+    totes(sb, 'reserves', 'id,event_id,nom,telefon,esborrat_at'),
+    totes(sb, 'assistencia', 'reserva_id,data', q => q.eq('present', true))
+  ]);
+  const resById = new Map(reserves.map(r => [r.id, r]));
+  const ultimaAssist = new Map();      // event_id → darrer dia amb algú present
+  const persones = new Set();
+  for (const a of assist) {
+    const r = resById.get(a.reserva_id);
+    if (!r) continue;
+    const d = String(a.data).slice(0, 10);
+    if (d > (ultimaAssist.get(r.event_id) || '')) ultimaAssist.set(r.event_id, d);
+    const tel = String(r.telefon || '').replace(/\D/g, '');
+    persones.add(r.esborrat_at || !tel ? 'id:' + r.id : normal(r.nom) + '|' + tel);
+  }
+
+  const items = [];
+  const vistos = new Set();
+  const tallersEnMarxa = new Set();   // comptador: tots els tallers començats (fets i en marxa)
+  let assistentsObertes = 0;
+  for (const ev of events) {
+    if (ev.estat === 'proximament' || !ev.data) continue;
+    const inici = String(ev.data).slice(0, 10);
+    const clau = normal(ca(ev.titol)) + '|' + normal(ca(ev.entitat));
+    if (ev.tipo === 'taller') {
+      if (inici <= hui) tallersEnMarxa.add(clau);
+      const puntual = !['setmanal', 'dates'].includes(ev.recurrencia);
+      const fet = ev.estat === 'arxivat' ? inici <= hui : (puntual && inici < hui);
+      if (!fet) continue;
+      const fins = ultimaAssist.get(ev.id) || (puntual ? inici : null);
+      const k = 't|' + clau;
+      const previ = items.find(x => x._k === k);
+      if (previ) { if ((fins || inici) > (previ.fins || previ.des)) Object.assign(previ, { fins, des: previ.des < inici ? previ.des : inici }); continue; }
+      items.push({ _k: k, tipus: 'taller', titol: ev.titol, entitat: ev.entitat, imatge: ev.imatge || ev.cartell || null,
+                   cartell: ev.cartell || null, des: inici, fins });
+      continue;
+    }
+    if (!['mensual', 'esdeveniment'].includes(ev.tipo)) continue;
+    const eds = ev.edicions || {};
+    const cmp = ev.assistents_sessio || {};
+    const dies = new Set([...Object.keys(eds), ...Object.keys(cmp)]);
+    if (ev.recurrencia === 'dates') diesDates(ev).forEach(d => dies.add(d));
+    else if (ev.recurrencia !== 'setmanal') dies.add(inici);
+    for (const d of [...dies].filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x) && x < hui)) {
+      const k = 'a|' + clau + '|' + d;
+      if (vistos.has(k)) continue;
+      vistos.add(k);
+      assistentsObertes += Number(cmp[d]?.n) || 0;
+      const ed = eds[d] || {};
+      const titol = ed.nom && typeof ev.titol === 'object'
+        ? Object.fromEntries(Object.entries(ev.titol).map(([l, v]) => [l, `${v} · ${ed.nom[l] || ed.nom.ca || ''}`]))
+        : ev.titol;
+      items.push({ _k: k, tipus: ev.tipo === 'esdeveniment' ? 'esdeveniment' : 'activitat', titol, entitat: ev.entitat,
+                   imatge: ed.imatge || ed.cartell || ev.imatge || ev.cartell || null, cartell: ed.cartell || ev.cartell || null,
+                   des: d, fins: d });
+    }
+  }
+  items.sort((a, b) => (b.fins || b.des).localeCompare(a.fins || a.des));
+  const n = t => items.filter(x => x.tipus === t).length;
+  return {
+    xifres: { tallers: tallersEnMarxa.size, activitats: n('activitat') + n('esdeveniment'), participants: persones.size + assistentsObertes },
+    items: items.map(({ _k, ...x }) => x)
+  };
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'GET') return methodNotAllowed(res, ['GET']);
+
+  if (new URL(req.url, 'http://x').searchParams.get('historic')) {
+    if (!hasSupabase()) return json(res, 503, { error: 'Supabase no configurat', items: [] });
+    try {
+      const out = await historic(supabase());
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=600, stale-while-revalidate=3600');
+      return res.status(200).send(JSON.stringify(out));
+    } catch (err) {
+      console.error(err);
+      return json(res, 500, { error: 'Error consultant l\'històric', items: [] });
+    }
+  }
 
   if (!hasSupabase()) {
     // Sense Supabase, el frontend cau a data.js

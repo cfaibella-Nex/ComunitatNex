@@ -4,6 +4,22 @@ De més recent a més antic. **Cada sprint afegeix una entrada a dalt d'aquest f
 
 ---
 
+## v66 · Agenda: "Ja celebrades" amb xifres · Passatemps: disseny nou
+
+- **Agenda → "Ja celebrades"** (sota les activitats): xifres globals (tallers fets i en marxa · activitats celebrades ·
+  participants) i targetes de tot el que ja s'ha fet: tallers arxivats o d'un sol dia ja passats (amb el període) i
+  cada sessió passada d'Activitats i Esdeveniments (amb el nom i el cartell de l'edició, sql/34). 6 a la vista + "Veure'n més".
+  Automàtic: les còpies (mateix títol i lloc) surten una sola vegada. **Participants** = persones diferents amb alguna
+  assistència marcada + comptadors de les activitats obertes; a la web s'arrodoneix ("+160"). Sense dades personals.
+- `api/events.js?historic=1` (mateixa funció de Vercel, memòria cau 10 min) · `js/agenda.js?v=68` · `agenda.html`.
+- **Passatemps**: capçalera il·lustrada amb xifres, **"El repte d'avui"** (una fitxa diferent cada dia, la mateixa per
+  a tothom), **filtre per categoria**, color propi per categoria, graella de 2 columnes sense fitxes òrfenes i
+  **versió A4** amb capçalera, 2 columnes i full de **solucions** al final. Mateixes 14 fitxes; CA/ES.
+  `passatemps.html`, `js/passatemps.js` (nou), `js/main.js?v=69` (textos), `css/styles.css?v=68`.
+- Provat a 1280 i 375 px: sense desbordament, axe sense errors nous. Sense SQL.
+
+---
+
 ## v65 · Edicions per sessió + històric (Activitats i Esdeveniments) · Una cadira més Especial Nadal
 
 - **Activitats → "Edicions"** (només tipus Activitat i Esdeveniment; els tallers no): cada dia pot tenir **nom**
