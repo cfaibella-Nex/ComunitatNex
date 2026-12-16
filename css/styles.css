@@ -1246,7 +1246,7 @@ p { margin: 0 0 var(--sp-3); max-width: 65ch; }
   margin-top: var(--sp-4);
   padding-top: var(--sp-3);
   border-top: 1px solid rgba(45,107,72,0.15);
-  font-size: var(--fs-sm);
+  font-size: 14px;
   color: var(--text-muted);
   max-width: var(--max-w);
   margin-left: auto;
@@ -2017,5 +2017,5 @@ html.lletra-2 { --fs-xs: 20px; --fs-sm: 23px; --fs-base: 26px; --fs-md: 28px; --
 .nx-credit__nm img { width: 16px; height: 16px; border-radius: 4px; display: block; filter: grayscale(1); opacity: .85; transition: filter .2s ease, opacity .2s ease; }
 .nx-credit:hover .nx-credit__nm img, .nx-credit:focus-within .nx-credit__nm img { filter: none; opacity: 1; }
 @media (max-width: 640px) { .nx-credit__sep { display: none; } .nx-credit__part { display: block; white-space: normal; } .nx-credit { align-items: flex-start; } }
-.footer-copy .nx-credit { margin-top: 8px; }
+.footer-copy .nx-credit { margin-top: 4px; font-size: inherit; color: inherit; opacity: 1; }
 .footer .footer-copy .nx-credit .nx-credit__txt a { display: inline; padding: 0; color: inherit; }
